@@ -2,9 +2,14 @@
   "name": "spmb",
   "main": "src/index.js",
   "compatibility_date": "2025-01-01",
+  "keep_vars": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "SPREADSHEET_ID": "1HaGEOly3d5FNW4M9iGqj6_vuknIQFKYE0N1TxuryoZ8",
+    "DOKU_ENV": "production"
   }
 }
