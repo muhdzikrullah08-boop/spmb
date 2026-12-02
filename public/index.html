@@ -703,8 +703,16 @@ function rupiah(n) { return 'Rp ' + new Intl.NumberFormat('id-ID').format(n); }
 function call(fn) {
   var args = [].slice.call(arguments, 1);
   return fetch('/api/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
-    .then(function (r) { return r.json(); })
-    .catch(function () { return { ok: false, error: 'Koneksi bermasalah. Coba lagi.' }; });
+    .then(function (r) {
+      return r.text().then(function (t) {
+        try { return JSON.parse(t); }
+        catch (e) {
+          var cf = /1102|CPU/i.test(t) ? ' (batas CPU Cloudflare)' : '';
+          return { ok: false, error: 'Server tidak membalas dengan benar: HTTP ' + r.status + cf + '. ' + (r.status === 404 ? 'Folder functions belum terbaca.' : 'Lihat Real-time Logs di Cloudflare.') };
+        }
+      });
+    })
+    .catch(function (e) { return { ok: false, error: 'Koneksi bermasalah: ' + ((e && e.message) || e) }; });
 }
 function notice(msg, kind) {
   var n = $('notice');
